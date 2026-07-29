@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>COUNTDOWN ROMANESCO 💛❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --roma-red: #8E001C;
+            --roma-red-dark: #660014;
+            --roma-yellow: #F8AC1D;
+            --roma-yellow-light: #FFC72C;
+            --card-bg: #660014;
+            --text-gold: #F8AC1D;
+            --text-white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--roma-red);
+            color: var(--text-white);
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem 1rem 3rem 1rem;
+            padding-top: max(1.5rem, env(safe-area-inset-top));
+            padding-bottom: max(3rem, env(safe-area-inset-bottom));
+            overflow-x: hidden;
+        }
+
+        html {
+            height: -webkit-fill-available;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .music-control {
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--roma-yellow);
+            color: var(--roma-yellow);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .music-control:active {
+            transform: scale(0.95);
+            background: rgba(248, 172, 29, 0.2);
+        }
+
+        .music-icon {
+            font-size: 1.2rem;
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.2); }
+        }
+
+        header {
+            margin-bottom: 2rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--roma-yellow);
+            color: var(--roma-red-dark);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--text-white);
+            margin-bottom: 0.5rem;
+            line-height: 1.15;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        h1 span {
+            color: var(--roma-yellow);
+            display: block;
+            font-size: 2.5rem;
+            font-family: 'Caveat', cursive;
+            text-transform: none;
+            margin-top: 0.2rem;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 90%;
+            margin: 0 auto;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        .day-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 1.5rem 1rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--roma-yellow);
+            transition: all 0.2s ease;
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 155px;
+            user-select: none;
+        }
+
+        .day-card:active {
+            transform: scale(0.96);
+        }
+
+        .day-card.locked {
+            background: rgba(50, 0, 10, 0.7);
+            border-color: rgba(248, 172, 29, 0.3);
+            opacity: 0.75;
+        }
+
+        .day-card.active-today {
+            border: 3px solid var(--roma-yellow-light);
+            background: linear-gradient(145deg, #7a0018, #540011);
+            box-shadow: 0 0 20px rgba(248, 172, 29, 0.5);
+        }
+
+        .day-card.unlocked {
+            border-color: var(--roma-yellow);
+        }
+
+        .day-number {
+            font-size: 2.6rem;
+            font-weight: 900;
+            color: var(--roma-yellow);
+            line-height: 1;
+            margin-bottom: 0.2rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .day-month {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--text-white);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.6rem;
+        }
+
+        .day-status-icon {
+            font-size: 1.8rem;
+        }
+
+        .click-hint {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--roma-yellow);
+            margin-top: 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background: var(--roma-red-dark);
+            border: 3px solid var(--roma-yellow);
+            border-radius: 28px;
+            max-width: 420px;
+            width: 100%;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-overlay.open .modal {
+            transform: scale(1);
+        }
+
+        .modal-header-tag {
+            font-size: 0.9rem;
+            font-weight: 900;
+            color: var(--roma-yellow);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+        }
+
+        .modal-joke-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            line-height: 1.55;
+            margin-bottom: 1.5rem;
+            white-space: pre-line;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.25rem;
+            border-radius: 18px;
+            border: 1px solid rgba(248, 172, 29, 0.3);
+            text-align: left;
+            max-height: 55vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal-btn {
+            background: var(--roma-yellow);
+            color: var(--roma-red-dark);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 900;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-btn:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- File Audio locale -->
+    <audio id="inno-audio" loop preload="auto">
+        <source src="inno.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <button class="music-control" id="music-btn" onclick="toggleAudio()">
+            <span class="music-icon" id="music-icon">🎵</span>
+            <span id="music-text">Premi qui per l'Inno! 💛❤️</span>
+        </button>
+
+        <header>
+            <div class="badge">💛❤️ VERSO IL 3 AGOSTO ❤️💛</div>
+            <h1>COUNTDOWN ROMANESCO <span>con er Capitano Totti</span></h1>
+            <p class="subtitle">Ogni giorno apri una casella e scopri una perla del Capitano finché non ci rivediamo!</p>
+        </header>
+
+        <div class="grid" id="calendar-grid"></div>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <div class="modal-header-tag" id="modal-date-tag">29 LUGLIO</div>
+            <div class="modal-joke-text" id="modal-joke-content">...</div>
+            <button class="modal-btn" onclick="closeModal()">Grande Capitano! 😂</button>
+        </div>
+    </div>
+
+    <script>
+        const jokesData = [
+            {
+                date: "2026-07-29",
+                dayDisplay: "29",
+                monthDisplay: "Luglio",
+                joke: `Totti e Ilary sono in villeggiatura ad Ostia.\nFa molto caldo, ma lei non accenna a entrare in acqua. Allora Totti premuroso: “Amò, vatte a fà er bagno!”.\nIlary: “Amò, ciò ‘e cose mie!”.\nTotti: “Amò, nun te preoccupà, te ‘e guardo io!!!”.`
+            },
+            {
+                date: "2026-07-30",
+                dayDisplay: "30",
+                monthDisplay: "Luglio",
+                joke: `Totti chiama un call center: “Senta, vorrei prenotà ‘na telefonata…”.\nL’operatrice: “Bene, deve comporre il numero 10 sulla tastiera”.\nTotti, dopo un attimo di silenzio: “E come faccio? I tasti sur telefono mio arrivano a 9!”\nL’operatrice: “Faccia un po’ come cazzo glie pare…”`
+            },
+            {
+                date: "2026-07-31",
+                dayDisplay: "31",
+                monthDisplay: "Luglio",
+                joke: `"Nome?" "Francesco."\n"Cognome?" "Totti"\n"Nato?" "Sì"\n"Sesso?" " 'Na cifra"`
+            },
+            {
+                date: "2026-08-01",
+                dayDisplay: "01",
+                monthDisplay: "Agosto",
+                joke: `Gerry Scotti invita Francesco Totti a "Chi vuol essere milionario" e gli chiede: "Alfred Nobel ha inventato: il tritolo, la bomba, il bazooka o la dinamite?".\nE Totti, sicuro: " 'A dinamite, no?".\nGerry Scotti: "L'accendiamo?".\nTotti impaurito: "Ma che sei scemo?!"`
+            },
+            {
+                date: "2026-08-02",
+                dayDisplay: "02",
+                monthDisplay: "Agosto",
+                joke: `Totti va ad un negozio di elettrodomestici per comprarsi uno stereo. Il commesso gli fa: "salve cosa desidera" e Totti: "damme 'no stereo" ed il commesso: "Sony?" e Totti: "no, nun so sonà.`
+            },
+            {
+                date: "2026-08-03",
+                dayDisplay: "03",
+                monthDisplay: "Agosto",
+                joke: `Capello dice a Totti di accendere la luce. Lui guarda l'interruttore e comincia a accendere e spegnere in continuazione e Capello gli chiede: "ma che fai?" e Totti risponde: "c'è scritto 220 volt".\n\n❤️ OGGI CI RIVEDIAMO! FINALE SUPERATO! ❤️`
+            }
+        ];
+
+        const audio = document.getElementById('inno-audio');
+        let isPlaying = false;
+
+        function toggleAudio() {
+            const btnText = document.getElementById('music-text');
+            const btnIcon = document.getElementById('music-icon');
+            if (!isPlaying) {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    btnText.innerText = "Inno della Roma in riproduzione 💛❤️";
+                    btnIcon.innerText = "🔊";
+                }).catch(e => {
+                    alert("Carica il file inno.mp3 nella stessa cartella del sito per far suonare l'inno!");
+                });
+            } else {
+                audio.pause();
+                isPlaying = false;
+                btnText.innerText = "Premi qui per l'Inno! 💛❤️";
+                btnIcon.innerText = "🎵";
+            }
+        }
+
+        document.body.addEventListener('touchstart', function startAudioOnFirstTouch() {
+            if (!isPlaying) {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    document.getElementById('music-text').innerText = "Inno della Roma in riproduzione 💛❤️";
+                    document.getElementById('music-icon').innerText = "🔊";
+                }).catch(() => {});
+            }
+        }, { once: true });
+
+        function getCurrentDateStr() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function renderCalendar() {
+            const gridContainer = document.getElementById('calendar-grid');
+            gridContainer.innerHTML = '';
+            const todayStr = getCurrentDateStr();
+
+            jokesData.forEach((item) => {
+                const card = document.createElement('div');
+                card.className = 'day-card';
+                
+                const isPastOrToday = todayStr >= item.date;
+                const isToday = todayStr === item.date;
+
+                if (isToday) {
+                    card.classList.add('active-today');
+                }
+
+                if (isPastOrToday) {
+                    card.classList.add('unlocked');
+                    card.onclick = () => openModal(item);
+                } else {
+                    card.classList.add('locked');
+                    card.onclick = () => alert(`Ehi, troppa fretta! 👀 Questa casella si sblocca il ${item.dayDisplay} ${item.monthDisplay}!`);
+                }
+
+                let iconHtml = isPastOrToday ? '📖' : '🔒';
+                let actionText = isPastOrToday ? '<div class="click-hint">Apri 💛❤️</div>' : '<div class="click-hint" style="color:rgba(255,255,255,0.4);">Bloccata</div>';
+
+                card.innerHTML = `
+                    <div class="day-number">${item.dayDisplay}</div>
+                    <div class="day-month">${item.monthDisplay}</div>
+                    <div class="day-status-icon">${iconHtml}</div>
+                    ${actionText}
+                `;
+
+                gridContainer.appendChild(card);
+            });
+        }
+
+        function openModal(item) {
+            document.getElementById('modal-date-tag').innerText = `${item.dayDisplay} ${item.monthDisplay}`;
+            document.getElementById('modal-joke-content').innerText = item.joke;
+            document.getElementById('modal-overlay').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.remove('open');
+        }
+
+        renderCalendar();
+    </script>
+</body>
+</html>
